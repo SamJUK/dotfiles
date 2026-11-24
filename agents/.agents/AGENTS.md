@@ -10,6 +10,23 @@ starting work and follow them alongside this file.
   bring it back up. Starting and stopping project environments (`ddev start`,
   `warden up`, individual containers) is fine; the daemon itself is not.
 
+## How to work
+
+- Fix the root cause the conventional way. Before adding a secret, token, state file,
+  allowlist or repo override, check whether a standard mechanism already covers it (the
+  default `GITHUB_TOKEN`, a proper dependency declaration, an exit code and stderr). If a
+  workaround really is needed, say so and say why.
+- Finish the current task before starting a tangent. Note tangents as follow-ups in Plinth or
+  the project's tracker instead of chasing them.
+- When asking Sam for decisions, make each item stand on its own: what it is, why it matters
+  and what you recommend. No shorthand coined earlier in the session. Size risk honestly, in
+  both directions.
+- Iterate on UI in the project's existing local environment (ddev, Warden, whatever it runs
+  on). Never start an ad-hoc server alongside it, and do not deploy UI work until Sam has
+  signed it off locally.
+- Session UUIDs Sam hands over live in `~/.claude/projects/*/` or `~/.claude-work/projects/*/`.
+  When Sam refers to an earlier decision, search those transcripts and Plinth before asking.
+
 ## Git worktrees
 
 Worktrees live in `<group>/.worktrees/<repo>/<name>`, where `<group>` is the folder that holds
@@ -108,6 +125,11 @@ Always generate commit messages using Conventional Commits:
 
 Use `!` and a `BREAKING CHANGE:` footer for breaking changes. Write the summary in the imperative, aiming for 50 characters and 72 at most. Leave a blank line after it, then hard-wrap the body at 72.
 
+## CI minutes
+
+Batch pushes so CI runs once: squash or rebase locally first. New workflows run on demand
+(`workflow_dispatch`), not on a schedule, unless Sam asks for one.
+
 ## Markdown files
 
 In new or fully rewritten prose files in a repo (docs, plans, posts), put one sentence per
@@ -137,6 +159,8 @@ generated files such as a CHANGELOG.
   `.claude/docs/screenshots/`, look at them yourself, then give Sam the full paths. If you
   cannot capture one (production only, behind a login, no browser), say so and say what Sam
   needs to check.
+- **Review before a PR.** For any non-trivial change, run `/review-loop` (plus a Codex review
+  when one is available) before raising the PR, without being asked.
 - **Don't state an unverified premise as fact when briefing a subagent.** Ask it
   to check the premise; it will otherwise build on it.
 - Report what was actually verified and how, and say plainly what was not.
