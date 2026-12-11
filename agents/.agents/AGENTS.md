@@ -26,6 +26,9 @@ starting work and follow them alongside this file.
   choice, a limit or a failure, say so in the reply: what you read in full, what you only
   skimmed, and what you did not open. Delegated reads count only with the subagent's own
   coverage report.
+- To answer why code exists, trace it: `git log -S` or `git blame`, then the PR (`gh`, `bkt`),
+  then the ticket it references in the commit or branch: BugHerd (`BH:`), Teamwork (`TW:`,
+  `TWT:`, `TWM:`), Trello (`TR:`), Linear or Plinth (a project key, such as `UP-42`).
 - Finish the current task before starting a tangent. Note tangents as follow-ups in Plinth or
   the project's tracker instead of chasing them.
 - When asking Sam for decisions, make each item stand on its own: what it is, why it matters

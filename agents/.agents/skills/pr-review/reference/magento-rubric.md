@@ -49,6 +49,13 @@ What a principal Magento developer checks a change for. Used by `pr-review` and 
 - Backward compatibility: changed constructor or `@api` signatures that other modules extend,
   renamed events, removed columns, GraphQL schema changes that break existing clients
 
+## Callers a code search misses
+Before calling a class, method or event unused or safe to change, check the wiring a search
+for the PHP name skips: `di.xml` preferences, plugins, virtual types and constructor
+arguments; `events.xml` observers; layout XML blocks and templates; `webapi.xml` and
+`schema.graphqls` resolvers; `crontab.xml` and queue `communication.xml`; class names stored
+in `core_config_data` or EAV `backend_model`/`source_model` columns.
+
 ## Performance
 - N+1: `getCollection()` in a loop, or `load()` inside a foreach
 - Collections without `addFieldToSelect()` / with `addAttributeToSelect('*')`
