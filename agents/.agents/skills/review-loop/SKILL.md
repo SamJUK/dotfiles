@@ -12,6 +12,8 @@ description: Get local changes merge-ready by running rounds of code review from
    ```
 2. **Review.** Spawn a fresh agent each round, never reuse one. Give it the goal of the change, the
    diff command, and project rules (CLAUDE.md, AGENTS.md). Not your reasoning or conclusions.
+   On a Magento repo (`bin/magento` present), also give it
+   `~/.agents/skills/pr-review/reference/magento-rubric.md` to review against.
    - Round 1: `git diff $base $(snap)`, the whole change.
    - Later rounds: `git diff $prev $(snap)`, only the last round's fixes, with the full diff as
      context. Pass the rejected findings so they are not raised again.
