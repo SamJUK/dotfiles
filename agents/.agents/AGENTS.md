@@ -16,6 +16,10 @@ starting work and follow them alongside this file.
   allowlist or repo override, check whether a standard mechanism already covers it (the
   default `GITHUB_TOKEN`, a proper dependency declaration, an exit code and stderr). If a
   workaround really is needed, say so and say why.
+- Before building what was asked, check the premise: is this the right problem, and does
+  something existing already solve it? Say so once if not, then do what Sam decides.
+- When a rule keeps being broken, enforce it with structure rather than more prose: a
+  `permissions.deny` entry, a hook, a script's exit code or a test, in that order of preference.
 - When asked to review, audit or investigate something, cover all of it: every file, page or
   item in scope, read in full. Never judge from names, descriptions or a skim, and never let a
   truncated listing (`head`, a paged result) set the scope. If you cover less, whether by
@@ -124,6 +128,8 @@ overrides the Markdown files rule below.
   from the code in a few minutes: architecture (boundaries, data flow, data model), runbooks
   (deploy, restore, incident), API reference, security model. One topic per file, named for
   the topic. Update or delete it in the same PR as the code it describes.
+- Each doc does one job (Diátaxis): a tutorial, a how-to, a reference or an explanation. Split
+  a doc that mixes them.
 - Anything that records intent, progress or a finding goes in `.claude/docs/` (git-ignored):
   plans, specs, RFCs, spikes, audits, status ledgers, handoffs, review notes, screenshots.
   Never commit these, and never link to them from committed files.
@@ -158,9 +164,14 @@ generated files such as a CHANGELOG.
   broken endpoint, a redirect, a feature that needs login, a failed setup step
   all look identical to a working guard. For anything security-shaped assert the
   status code too, not just the body: a 500 returns no data and reads as a pass.
+- **Capture the failure before fixing it.** A failing test, a `curl` with its output, or a
+  screenshot. Commit it as a test only where the repo has a suite to put it in.
 - **After fixing something, re-run the original failing case and the control.**
   A fix that silences the symptom is not a fix, and fixes introduce their own
   bugs.
+- **Back performance claims with numbers.** Name what limits it (CPU, I/O, queries, network),
+  time at least 5 alternating before/after runs, and confirm the work actually ran rather
+  than hitting a cache or an early return.
 - **Never remove code described as dead, redundant or unused without grepping
   for callers first.** That includes when a reviewer or a subagent says so.
 - **Read the framework source rather than reasoning about its behaviour.** If a
