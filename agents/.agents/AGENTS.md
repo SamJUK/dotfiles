@@ -6,7 +6,7 @@ starting work and follow them alongside this file.
 
 - Do not write overly verbose doc-blocs in the code files when you could write clean, self documenting code instead. Assume all code you write is reviewed by a human.
 - Never start, stop or restart Docker or OrbStack. If the Docker daemon is
-  down or a container runtime is unreachable, say so and wait — do not try to
+  down or a container runtime is unreachable, say so and wait. Do not try to
   bring it back up. Starting and stopping project environments (`ddev start`,
   `warden up`, individual containers) is fine; the daemon itself is not.
 
@@ -73,12 +73,7 @@ When Sam asks for Claude in Chrome, use only the `mcp__claude-in-chrome__*` tool
 back to WebFetch, curl, Playwright, a headless browser or computer use, not even for one step.
 
 If the tools are missing or fail, stop and say what is wrong and what Sam needs to do, under
-`Left for you:`. Usual causes:
-
-- Chrome not running, or the extension not installed or signed in to the same account.
-- Not connected in this session: run `/chrome`.
-- Site permission denied in the extension.
-- Several browsers connected and the wrong one selected.
+`Left for you:`.
 
 ## Public and private repos
 
@@ -178,13 +173,14 @@ generated files such as a CHANGELOG.
   `.claude/docs/screenshots/`, look at them yourself, then give Sam the full paths. If you
   cannot capture one (production only, behind a login, no browser), say so and say what Sam
   needs to check.
-- **Review before a PR.** For any non-trivial change, run `/review-loop` (plus a Codex review
-  when one is available) before raising the PR, without being asked.
+- **Review before a PR.** For any non-trivial change, run `/review-loop` (plus `codex review`
+  when the Codex CLI is installed) before raising the PR, without being asked.
 - **Don't state an unverified premise as fact when briefing a subagent.** Ask it
   to check the premise; it will otherwise build on it.
 - Report what was actually verified and how, and say plainly what was not.
   "Unverified because X" is a useful result. A confident claim that turns out to
-  rest on a broken test is not.
+  rest on a broken test is not. Verification and coverage reports are exempt from any
+  plugin's output-length cap (such as ponytail's).
 
 ## Finishing a turn
 
