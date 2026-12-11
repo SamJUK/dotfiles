@@ -44,6 +44,8 @@ brew "php"
 brew "composer"
 # GNU File, Shell, and Text utilities
 brew "coreutils"
+# Local workflow scheduler for agent jobs (DAGs in dotfiles-private)
+brew "dagu"
 # Tool for exploring each layer in a docker image
 brew "dive"
 # Agent Builder and Runtime by Docker Engineering
