@@ -75,5 +75,7 @@ What a principal Magento developer checks a change for. Used by `pr-review` and 
 - `composer.lock` changes: `composer diff <base-sha>:composer.lock <head-sha>:composer.lock`.
   Call out major version jumps, removed packages and new transitive dependencies.
 - Data patches that are not idempotent or not reversible
+- Queue consumers, webhooks and cron jobs that duplicate work when a message is redelivered
+  or a run retries
 - Environment-specific values committed to `config.php` that belong in `env.php`
 - Anything requiring a specific deploy order or manual step not documented
