@@ -152,13 +152,6 @@ patch before dropping it.
 
 ## Phase 6 — patches
 
-### Isolated patches published after the release
-
-A release does **not** include isolated patches published after its date. A version released
-in May still needs June/July/August isolated patches for that patch level. Dropping the old
-version's patches without adding the new version's leaves the store *less* patched than
-before the upgrade.
-
 ### Registry filename mismatches
 
 Adobe's registry records `.diff` filenames while the monthly bundles ship `.patch`, and
@@ -181,41 +174,9 @@ does report absence.
 
 ### SRI hash corruption (AC-15165)
 
-Adobe KB `ka-27997`. CSP changes generate Subresource Integrity hashes with **incorrect
-paths** for minified JS when bundling is enabled, so `mixins.min.js` and `static.min.js` fail
-to load on checkout pages.
-
-Affects **2.4.8 p3–p5, 2.4.7 p8–p10, 2.4.6 p13–p15, 2.4.5 p15–p17**. Triggered by
-`dev/js/enable_js_bundling` + `dev/js/minify_files`.
-
-**Invisible in developer mode** — no hashes are generated there at all. Run the static deploy
-with a per-process `MAGE_MODE=production` override (command in `magento-patch-check`'s
-`known-issues.md`), then:
-
-```bash
-php -r '
-$d = json_decode(file_get_contents("pub/static/frontend/sri-hashes.json"), true);
-$n = $missing = 0;
-foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator("pub/static/frontend")) as $f) {
-    if (!in_array($f->getFilename(), ["mixins.min.js", "static.min.js"], true)) continue;
-    $n++;
-    if (!isset($d[substr($f->getPathname(), strlen("pub/static/"))])) $missing++;
-}
-echo "entries: " . count($d) . " | bundled files: $n | without a hash: $missing\n";'
-```
-
-Broken: thousands of entries, and every bundled file missing a hash. Fixed: a small file with
-one `requirejs-config.min.js` entry per theme/locale. **The drop in coverage after the fix is
-correct**, not a second bug — Adobe documents the trade-off.
-
-Severity depends on CSP mode. `csp/mode/*/report_only` defaults to 1, so nothing is enforced
-and checkout keeps working — preventative then, urgent before switching to restrict mode.
-Offer the fix in phase 0 whenever `module-csp` is in the affected set, whatever the local
-config or CSP mode.
-
-Fix is a revert patch against `magento/module-csp`, package-relative so no `depth`. Match it
-to the **`module-csp` version**, not the release name — a patch named for 2.4.8-p3 applies
-unchanged to 2.4.8-p5 because both ship `module-csp` 100.4.7-p3.
+Affected versions, detection and the fix are in `magento-patch-check`'s `known-issues.md`. It
+is invisible in developer mode, so run its check in phase 7. Offer the fix in phase 0 whenever
+`module-csp` is in the affected set, whatever the local config or CSP mode.
 
 ### magento2-base reinstall reverts root files
 

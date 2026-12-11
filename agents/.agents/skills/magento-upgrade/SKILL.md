@@ -119,8 +119,8 @@ Keep local-only edits out of commits.
    B2B routes, CMS pages. Record status and error markers per URL:
    ```bash
    while read -r u; do
-     code=$(curl -sk -o /tmp/w.html -w '%{http_code}' "$BASE/$u")
-     err=$(grep -cE 'exception\(s\):|Report ID:|Undefined array key' /tmp/w.html)
+     code=$(curl -sk -o "$CACHE/w.html" -w '%{http_code}' "$BASE/$u")
+     err=$(grep -cE 'exception\(s\):|Report ID:|Undefined array key' "$CACHE/w.html")
      echo "$code $err $u"
    done < "$CACHE/widen-urls.txt" > "$CACHE/widen-before.txt"
    ```
@@ -174,7 +174,8 @@ Apply the known-issue fixes approved in phase 0. A declined one goes in the repo
 config that would trigger it.
 
 The release does **not** cover isolated patches published after it. A version released in May
-still needs the June, July and August isolated patches for that patch level.
+still needs the June, July and August isolated patches for that patch level. Dropping the old
+version's patches without adding the target's leaves the store *less* patched than before.
 
 ### 7 — Build, then verify the output ★
 
@@ -224,12 +225,10 @@ advisory stack drift, and an explicit **untested** section.
 Before reporting, complete `magento-e2e-test`'s "After the run" cleanup: the throwaway admin must be
 gone.
 
-**Never push or raise a PR without asking.** Offer; do not assume.
-
 ## Evidence
 
-Results, screenshots and comparison JSON stay in the **session scratchpad** — enough for the
-developer to see exactly what happened. Nothing test-related is committed to the repo.
+Results, screenshots and comparison JSON stay outside the repo, in `magento-e2e-test`'s
+`$CACHE`, enough for the developer to see exactly what happened. Nothing test-related is committed to the repo.
 Rendered or shareable artifacts are produced only on request.
 
 ## Reporting honesty
