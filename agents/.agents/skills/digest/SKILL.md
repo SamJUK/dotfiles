@@ -12,13 +12,15 @@ Sam reads these when tired, between projects. Success is: the answer in five sec
 | Situation | Medium |
 |---|---|
 | Fits in ~25 lines of terminal | Chat. No page. |
-| Read-only: decision, plan, findings, review, explainer | Artifact (default) |
-| Sam wants to tune the wording before it is sent | Claude Doc (editable, commentable) |
+| Anything else: decision, plan, findings, review, explainer, tracker | Local HTML page (default) |
+| Quote or estimate | Local HTML page with live inputs in plain JS (rate, hours, contingency %) |
 | Local code changes to review before committing | The session's diff review tool, not this skill |
-| Tracking work over days | Artifact with the `db` capability, update rows as work lands |
-| Quote or estimate | Artifact with live inputs (rate, hours, contingency %) |
+| Sam asks for it public, shareable, on his phone, or as an artifact | Artifact (`db` capability for a tracker) |
+| Sam asks to tune the wording before it is sent | Claude Doc (editable, commentable) |
 
-Never Notion unless asked. One page per topic: update the existing artifact rather than publishing a new URL.
+Local is the default because most pages are only for Sam: nothing is stored remotely and macOS clears the files once unused. Write to `${TMPDIR}digest/<topic-slug>.html` and run `open` on it. Never publish an artifact or Claude Doc unless Sam asks; if he later wants a local page shared, publish that same file with `publish_files` rather than rebuilding it.
+
+Never Notion unless asked. One page per topic: overwrite the existing file (or update the existing artifact) rather than making a new one.
 
 ## 2. Pick the page shape
 
@@ -70,13 +72,13 @@ Diagram detail comes from the work, never placeholders: real hostnames, routes, 
 
 ## 5. Build
 
-Before writing, read whatever design, chart and diagram guidance the session offers (skills, or the artifact tools' own guides). Mermaid from cdn.jsdelivr.net with a pinned version is fine. For interactive pages (quotes, trackers), check what the artifact tools support for inputs and stored data first.
+Before writing, read whatever design, chart and diagram guidance the session offers (skills, or the artifact tools' own guides). Mermaid from cdn.jsdelivr.net with a pinned version is fine. For an artifact, check what the artifact tools support for inputs and stored data first.
 
 ## 6. Check before handing over
 
 - Cover everything below the title: can Sam act on the first screen alone?
 - Every section is a visual, a table, a checklist or three lines at most.
 - Every number, name and path is real and from this session.
-- Phone width works (Sam reads these on the go).
+- Phone width works, so the page holds up if it is later published.
 
-Then reply with the link and at most three lines. Put anything Sam must do under `Left for you:`.
+Then reply with a clickable `file://` link to the page (or the artifact link) and at most three lines. Put anything Sam must do under `Left for you:`.
