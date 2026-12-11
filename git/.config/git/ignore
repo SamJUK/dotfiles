@@ -27,3 +27,5 @@ Thumbs.db
 
 # Safety net in case a worktree is ever created or moved inside a repo
 .worktrees/
+
+**/.claude/settings.local.json
