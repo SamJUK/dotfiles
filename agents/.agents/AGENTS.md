@@ -16,6 +16,12 @@ starting work and follow them alongside this file.
   allowlist or repo override, check whether a standard mechanism already covers it (the
   default `GITHUB_TOKEN`, a proper dependency declaration, an exit code and stderr). If a
   workaround really is needed, say so and say why.
+- When asked to review, audit or investigate something, cover all of it: every file, page or
+  item in scope, read in full. Never judge from names, descriptions or a skim, and never let a
+  truncated listing (`head`, a paged result) set the scope. If you cover less, whether by
+  choice, a limit or a failure, say so in the reply: what you read in full, what you only
+  skimmed, and what you did not open. Delegated reads count only with the subagent's own
+  coverage report.
 - Finish the current task before starting a tangent. Note tangents as follow-ups in Plinth or
   the project's tracker instead of chasing them.
 - When asking Sam for decisions, make each item stand on its own: what it is, why it matters
@@ -85,8 +91,14 @@ change repo settings (Pages, secrets, visibility), or create or delete a repo wi
 explicit permission for that specific action. Local commits and branches are fine. Approval
 for one action does not cover the next.
 
+Before committing to a public repo (including `dotfiles`), scrub client and people's names,
+client hostnames and unpublished security details from the staged diff. Use a placeholder
+("a client", "Acme") instead. Grep the diff for known client names before each commit.
+
 On a private repo, feature branches, pushes to them and PRs are fine. Pushing to the default
 branch or merging still needs Sam to ask.
+
+"Ship it", "get it live" or "lgtm; merge" is that ask: push, merge and deploy that work without checking again.
 
 ## PR descriptions and web UI text
 
@@ -166,6 +178,12 @@ generated files such as a CHANGELOG.
 - Report what was actually verified and how, and say plainly what was not.
   "Unverified because X" is a useful result. A confident claim that turns out to
   rest on a broken test is not.
+
+## Finishing a turn
+
+When you stop and something is left that only Sam can do (a check that needs his login, a
+test order, a merge, a decision), end your message with a `Left for you:` list, one item per
+line. Leave it out when there is nothing. Tools parse this list, so keep the heading exact.
 
 ## Delivering work to other people
 
