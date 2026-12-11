@@ -20,6 +20,7 @@ description: Get local changes merge-ready by running rounds of code review from
    - Ask for real defects only (bugs, security, broken edge cases, missing tests, project rule
      breaches), each with `file:line`, severity (`critical|important|minor`) and a concrete failure
      scenario. No style nits. Flag tests that check mocks or internals rather than behaviour.
+     End with a coverage line: what it read in full and what it did not.
 3. **Triage.** Check each finding against the code yourself. Fix the real ones, reject the rest with
    a one-line reason. Take `prev=$(snap)` before fixing.
 4. **Fix and verify.** Minimal fixes, then run the project's tests and linters.
