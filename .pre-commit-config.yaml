@@ -10,3 +10,7 @@ repos:
         entry: python3 scripts/lint-skills.py
         language: system
         files: (^|/)SKILL\.md$
+      - id: scrub
+        name: no private terms
+        entry: bash -c 'f=~/dotfiles-private/scrub.txt; [ -f "$f" ] || exit 0; ! grep -vE "^(#|$)" "$f" | grep -HinwFf - -- "$@"' --
+        language: system
