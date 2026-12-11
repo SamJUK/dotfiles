@@ -6,12 +6,12 @@ description: Check and apply Magento security patches on any project — release
 # Magento patch check
 
 ```bash
-python3 ~/.claude/skills/magento-patch-check/check.py [project-root]           # report
-python3 ~/.claude/skills/magento-patch-check/check.py [project-root] --apply   # + stage missing patches
+python3 ~/.agents/skills/magento-patch-check/check.py [project-root]           # report
+python3 ~/.agents/skills/magento-patch-check/check.py [project-root] --apply   # + stage missing patches
 
 # ad-hoc: a patch file or a directory of them, supplied by hand
-python3 ~/.claude/skills/magento-patch-check/check.py [project-root] --patch PATH
-python3 ~/.claude/skills/magento-patch-check/check.py [project-root] --patch PATH --apply
+python3 ~/.agents/skills/magento-patch-check/check.py [project-root] --patch PATH
+python3 ~/.agents/skills/magento-patch-check/check.py [project-root] --patch PATH --apply
 
 ```
 
@@ -178,19 +178,8 @@ are on disk. Verify locally or on staging, **never production**.
 2. **After applying**, run `magento-smoke-test`: it deploys as production would (upgrade, compile,
    static content), loads the key pages and flags new exceptions.
 3. **Targeted check.** Generic smoke will not notice that email template preview broke. Read the patch's own file list
-(`check.py --patch PATH` prints it, or `grep '^+++ b/' <patch>`) and add one check per surface it
-touches. Map the path to the screen:
-
-| Patched path | Check |
-|---|---|
-| `module-email/Block/Adminhtml/Template/Preview` | Marketing → Email Templates → open one → **Preview** |
-| `module-newsletter/.../Preview` | Marketing → Newsletter Templates → open one → **Preview** |
-| `module-cms/**` | the CMS page save above, plus a widget/block render on the frontend |
-| `module-catalog/**` | product + category save, frontend product page |
-| `module-checkout/**`, `module-quote/**`, `module-sales/**` | the full checkout above |
-| `module-customer/**` | the customer account block above |
-| `pub/errors/**` | trigger a 404 and confirm the error page renders (not a blank 500) |
-| `framework/**` | no single screen — widen coverage rather than picking one |
+(`check.py --patch PATH` prints it, or `grep '^+++ b/' <patch>`) and check each surface it touches, using
+the path-to-screen table in `pr-template.md`.
 
 A patch that hardens an admin ACL check (StyleSmuggler's shape) needs the **negative** case too:
 log in as a restricted admin role without that resource and confirm the screen is now denied.

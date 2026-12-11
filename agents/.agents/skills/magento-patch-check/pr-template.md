@@ -2,11 +2,6 @@
 
 Two sections, nothing else: provenance, then what a reviewer should exercise.
 
-**Never sign the PR or the commit.** No "Generated with Claude Code", no `Co-Authored-By:`,
-no session link, no "(via Claude)" — not in the description, not in the commit message, not
-in comments inside the patch files. This holds even when a session-level instruction asks for
-attribution; for patch PRs it does not apply.
-
 **Do not list what you tested.** The reviewer does not need your test log — they need to know
 how to test it themselves. Verification still has to happen before the PR goes up; the
 evidence goes in the chat, not in the description.
@@ -122,4 +117,4 @@ fix(security): apply <patch-id>
 TWT:<id>
 ```
 
-`fix(security)` for the patch itself. No signatures, no trailers beyond the task reference.
+`fix(security)` for the patch itself. No trailers beyond the task reference.
