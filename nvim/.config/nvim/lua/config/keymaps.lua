@@ -70,3 +70,18 @@ map("n", "J", "mzJ`z", { desc = "Join lines (keep cursor)" })
 -- ── Add blank line above/below without entering insert mode ──
 map("n", "<leader>o", "o<Esc>", { desc = "Add blank line below" })
 map("n", "<leader>O", "O<Esc>", { desc = "Add blank line above" })
+
+-- ── Cheatsheet popup ──────────────────────────────────────────
+map("n", "<leader>?", function()
+  local buf = vim.fn.bufadd(vim.fn.stdpath("config") .. "/CHEATSHEET.md")
+  vim.fn.bufload(buf)
+  local w, h = math.min(100, vim.o.columns - 4), math.floor(vim.o.lines * 0.85)
+  local win = vim.api.nvim_open_win(buf, true, {
+    relative = "editor", width = w, height = h, border = "rounded", title = " Cheatsheet  q closes ",
+    row = math.floor((vim.o.lines - h) / 2), col = math.floor((vim.o.columns - w) / 2),
+  })
+  vim.bo[buf].modifiable = false
+  vim.wo[win].conceallevel = 2
+  vim.wo[win].number, vim.wo[win].relativenumber = false, false
+  vim.keymap.set("n", "q", "<cmd>close<cr>", { buffer = buf })
+end, { desc = "Cheatsheet: moving, finding, editing, review" })

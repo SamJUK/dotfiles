@@ -243,7 +243,7 @@ return {
     keys = {
       -- The full menu opens on any prefix (<leader>, g, ], z…) after `delay`;
       -- <leader>fk searches every keymap with Telescope
-      { "<leader>?", function() require("which-key").show({ global = false }) end,
+      { "<leader>K", function() require("which-key").show({ global = false }) end,
         desc = "Keymaps for this buffer (LSP, git…)" },
     },
   },
