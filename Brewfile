@@ -18,6 +18,8 @@ brew "pi-coding-agent"
 brew "shellcheck"
 # Static checker for GitHub Actions workflow files
 brew "actionlint"
+# Git hooks manager
+brew "lefthook"
 # Simple, modern, secure file encryption
 brew "age"
 # Asciicast to GIF converter
