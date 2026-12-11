@@ -192,6 +192,14 @@ When you stop and something is left that only Sam can do (a check that needs his
 test order, a merge, a decision), end your message with a `Left for you:` list, one item per
 line. Leave it out when there is nothing. Tools parse this list, so keep the heading exact.
 
+## Long or complex results
+
+When a reply would run past about 25 lines, or ends in a decision, plan, change review, cost
+breakdown or progress report, do not send a wall of text. Use the `digest` skill to make a short
+visual page (diagrams, charts, tables, checklists, snippets) and reply with the link and the
+answer in a line or two. Below that size, answer in chat. Text Sam is reviewing word for word
+(drafts, commit messages, PR descriptions) stays in chat whatever its length.
+
 ## Delivering work to other people
 
 Before producing anything that will be shared onward, ask where the audience
