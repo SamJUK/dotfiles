@@ -25,7 +25,7 @@ Work from the conversation. When the context has been compacted, or the session 
 the digest instead:
 
 ```bash
-python3 ~/.claude/skills/refine-skills/scripts/digest.py [transcript.jsonl]
+python3 ~/.agents/skills/refine-skills/scripts/digest.py [transcript.jsonl]
 ```
 
 With no argument it reads the newest transcript for the current directory. It prints, in

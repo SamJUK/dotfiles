@@ -5,7 +5,7 @@ narration (where failures inside successful commands get described), and failed 
   digest.py [transcript.jsonl]
 
 Without an argument, reads the newest transcript for the current directory under
-~/.claude/projects/. Prints one line per event, in order, so the friction in a long session
+$CLAUDE_CONFIG_DIR/projects/ (default ~/.claude). Prints one line per event, in order, so the friction in a long session
 can be read in a few screens even after the conversation context was compacted.
 """
 import glob, json, os, re, sys
@@ -17,7 +17,8 @@ SKILL_BODY = "Base directory for this skill:"  # a loaded skill's full text, alr
 def transcript():
     if len(sys.argv) > 1:
         return sys.argv[1]
-    project = os.path.expanduser("~/.claude/projects/" + re.sub(r"[^A-Za-z0-9-]", "-", os.getcwd()))
+    config = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
+    project = f"{config}/projects/" + re.sub(r"[^A-Za-z0-9-]", "-", os.getcwd())
     files = sorted(glob.glob(f"{project}/*.jsonl"), key=os.path.getmtime)
     if not files:
         sys.exit(f"no transcripts in {project}")
