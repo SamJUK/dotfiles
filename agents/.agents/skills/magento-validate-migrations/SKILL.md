@@ -107,26 +107,5 @@ and the deploy facts below. Then ask: keep the upgraded database, or restore the
 - Anything that locks, and for how long.
 - Anything left manual after release, and where.
 
-## Local traps
-
-**OpenSearch flood-stage watermark.** When the disk crosses it, OpenSearch sets
-a **persistent** `cluster.blocks.create_index` and marks indices read-only.
-Reindex then fails with `FORBIDDEN/10 cluster create-index blocked (api)`.
-Nulling the setting does not clear it; setting it explicitly to `false` does. Run these inside
-the PHP container (`warden shell`, `ddev ssh`), where `opensearch` resolves:
-
-```bash
-curl -s -X PUT 'http://opensearch:9200/_cluster/settings' -H 'Content-Type: application/json' \
-  -d '{"persistent":{"cluster.blocks.create_index":false}}'
-curl -s -X PUT 'http://opensearch:9200/magento__*/_settings' -H 'Content-Type: application/json' \
-  -d '{"index.blocks.read_only_allow_delete": null}'
-```
-
-It re-asserts while the disk stays full, so this buys one reindex, not a fix.
-Free the space. Raising the watermark thresholds is papering over it, and the
-byte-based `max_headroom` settings are rejected on some versions anyway.
-
-**Docker disk on a shared machine.** Most reclaimable space usually belongs to
-other projects. Never run `docker volume prune` to make room — dangling volumes
-routinely hold other clients' databases. Report the numbers and let the owner
-decide.
+For environment traps that stop a run (OpenSearch read-only blocks, a full Docker disk), see
+`magento2-development-environment`.

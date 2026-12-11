@@ -69,3 +69,24 @@ of its messages.
   `gh api repos/magento/quality-patches/contents/patches-info.json --jq .content | base64 -d`
   (write it to your scratch area, not the repo). If the project installs
   `magento/quality-patches`, `vendor/bin/magento-patches status` answers the same locally.
+- **OpenSearch flood-stage watermark.** When the disk crosses it, OpenSearch sets
+  a **persistent** `cluster.blocks.create_index` and marks indices read-only.
+  Reindex then fails with `FORBIDDEN/10 cluster create-index blocked (api)`.
+  Nulling the setting does not clear it; setting it explicitly to `false` does. Run these inside
+  the PHP container (`warden shell`, `ddev ssh`), where `opensearch` resolves:
+
+  ```bash
+  curl -s -X PUT 'http://opensearch:9200/_cluster/settings' -H 'Content-Type: application/json' \
+    -d '{"persistent":{"cluster.blocks.create_index":false}}'
+  curl -s -X PUT 'http://opensearch:9200/magento__*/_settings' -H 'Content-Type: application/json' \
+    -d '{"index.blocks.read_only_allow_delete": null}'
+  ```
+
+  It re-asserts while the disk stays full, so this buys one reindex, not a fix.
+  Free the space. Raising the watermark thresholds is papering over it, and the
+  byte-based `max_headroom` settings are rejected on some versions anyway.
+
+- **Docker disk on a shared machine.** Most reclaimable space usually belongs to
+  other projects. Never run `docker volume prune` to make room: dangling volumes
+  routinely hold other clients' databases. Report the numbers and let the owner
+  decide.
