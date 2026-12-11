@@ -239,8 +239,9 @@ n98-magerun customer:change-password <email> <password> <website-code>
 Create a throwaway admin for the run and **delete it afterwards**:
 
 ```bash
+ADMIN_PASS="$(openssl rand -hex 12)A1"   # keep it: the harness logs in with it
 bin/magento admin:user:create --admin-user=upgradetest \
-  --admin-password="$(openssl rand -base64 18)" --admin-email=upgradetest@example.test \
+  --admin-password="$ADMIN_PASS" --admin-email=upgradetest@example.test \
   --admin-firstname=Upgrade --admin-lastname=Test
 ```
 

@@ -35,8 +35,9 @@ Say which one you picked and why.
    Run it the same way with `npx playwright test --reporter=json`.
 3. **Bundled harness:** everything else. Discovery first (`reference/discovery.md`), then:
    ```sh
-   LABEL=before DISCOVERY="$CACHE/discovery.json" OUT_DIR="$RUN" ADMIN_PASS=… \
-     node harness/critical-paths.js
+   NODE_PATH="$PWD/node_modules:$(npm root -g)/@playwright/test/node_modules" \
+   LABEL=before DISCOVERY="$CACHE/discovery.json" OUT_DIR="$RUN" ADMIN_PASS="$ADMIN_PASS" \
+     node ~/.agents/skills/magento-e2e-test/harness/critical-paths.js
    ```
    Under DDEV set `DB_CMD='ddev mysql -e'`. The admin invoice step needs at least one order in
    the admin order grid. With async grid indexing on (`dev/grid/async_indexing`), run

@@ -15,9 +15,9 @@
  * DB_CMD is run through sh with the query as "$1", so quoted arguments work:
  *   DB_CMD='warden db connect -e'   (default)     DB_CMD='ddev mysql -e'
  *
- * Needs playwright-core. If the project has no local install, a global @playwright/test
- * bundles one:
- *   NODE_PATH=$(npm root -g)/@playwright/test/node_modules node critical-paths.js
+ * Needs playwright-core. Node looks for it beside this file, never in the project, so always
+ * set NODE_PATH: the project's copy first, then the one a global @playwright/test bundles:
+ *   NODE_PATH="$PWD/node_modules:$(npm root -g)/@playwright/test/node_modules"
  * Falls back to the installed Google Chrome when the bundled browser revision is missing.
  * CHROME_PATH overrides both.
  */
