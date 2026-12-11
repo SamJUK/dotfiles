@@ -102,9 +102,16 @@ branch or merging still needs Sam to ask.
 
 ## PR descriptions and web UI text
 
-Keep short and concise. Don't skip important details, but don't pad a
-simple fix with a wall of text — match length to the change. A one-line
-fix gets a one/two-line description, not a full Summary/Test plan essay.
+Plain and short, with no report structure. Length follows the size of the change, so a one-line
+fix gets one or two lines, but always lean short. If a change needs a lot of explaining, a list,
+table, diagram or screenshot usually says it better than more prose.
+
+- Cover only what changed and why, how it is switched on or tested if that is not obvious, and
+  anything someone must do before or after merging. Ticket references go on the last line.
+- Leave out headings, test-result tables, "known limits", "background" or "how this fits"
+  sections, file lists and restating the diff. Depth (evidence, trials, alternatives) goes in
+  one linked page or the ticket, linked once.
+- Extras a repo rule asks for (config diff, composer diff) go in as one line each.
 
 Titles are never wrapped. In descriptions, review replies and anything else typed into a web
 UI (BugHerd, Notion), write each paragraph as one line with a blank line between paragraphs.
