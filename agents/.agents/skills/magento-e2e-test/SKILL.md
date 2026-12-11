@@ -1,6 +1,6 @@
 ---
 name: magento-e2e-test
-description: Run end-to-end tests against a local Magento 2 / Mage-OS store and report the results, or compare two runs taken before and after a change. Uses the project's own suite when it has one (the m2-e2e testing platform in dev/tests/e2e, or another Playwright suite), otherwise a bundled critical-path harness. Use when asked to "run the e2e tests", "smoke test this store", "check checkout still works", "did this break anything", or when another skill needs a before/after comparison (magento-upgrade, magento-patch-check, magento-validate-migrations). Local stores only.
+description: Run end-to-end tests against a local Magento 2 / Mage-OS store and report the results, or compare two runs taken before and after a change. Uses the project's own suite when it has one (the m2-e2e testing platform in dev/tests/e2e, or another Playwright suite), otherwise a bundled critical-path harness. Use when asked to "run the e2e tests", "check checkout still works", "did this break anything", or when another skill needs a before/after comparison (magento-upgrade, magento-patch-check, magento-validate-migrations). Local stores only.
 ---
 
 # Magento e2e tests

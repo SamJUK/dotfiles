@@ -1,9 +1,9 @@
 # Runtime discovery
 
-There is no per-project config file. Everything the harness needs is derived at phase 2 and
-written to `discovery.json` in the session scratchpad.
+There is no per-project config file. Everything the harness needs is derived by the steps below
+and written to `$CACHE/discovery.json` (see SKILL.md).
 
-Run these against the project's own DB. Table prefix varies — read it from `env.php`
+Run these against the project's own DB. Table prefix varies: read it from `env.php`
 (`db/table_prefix`) and prefix every table below with it. Under Warden:
 `warden db connect -e "<sql>"`.
 
@@ -18,7 +18,7 @@ or the query errors out.
 php -r '$c = include "app/etc/env.php"; echo ($c["db"]["table_prefix"] ?? "") . "\n";'
 ```
 
-Base URLs come from the human at phase 0. These confirm what the store itself believes:
+Ask Sam for the base URLs. These confirm what the store itself believes:
 
 ```sql
 SELECT s.store_id, s.code, w.code AS website, c.value AS base_url
@@ -251,7 +251,7 @@ There is no `admin:user:delete` command. Remove the row directly, with the table
 DELETE FROM admin_user WHERE username = 'upgradetest';
 ```
 
-Phase 9 does not finish until this row is gone.
+The run is not finished until this row is gone.
 
 ---
 

@@ -4,7 +4,7 @@
  *   LABEL=before DISCOVERY=./discovery.json ADMIN_PASS=... node critical-paths.js
  *
  * Reads discovery.json (see reference/discovery.md), runs the same checks before and after
- * an upgrade, and writes $OUT_DIR/results.json (default ./results-<LABEL>) for diffing.
+ * a change, and writes $OUT_DIR/results.json (default ./results-<LABEL>) for diffing.
  *
  * Offline payment methods only. Never drives a gateway.
  *
@@ -492,7 +492,7 @@ const productCount = p => p.locator('.product-item, li.item.product').count();
     if (!entity) throw new Error(`order ${id} not found in ${PREFIX}sales_order`);
     // Any keyed order-view link works as a template: the admin secret key covers route,
     // controller and action only, not order_id (Magento\Backend\Model\Url::getSecretKey).
-    // An empty grid means async grid indexing has not caught up; see SKILL.md phase 2.
+    // An empty grid means async grid indexing has not caught up; see SKILL.md, "Bundled harness".
     const template = await keyedLinkFromGrid('sales/order/index', 'sales/order/view/order_id');
     const viewHref = template.replace(/order_id\/\d+/, `order_id/${entity}`);
     await gotoRetry(p, viewHref);
