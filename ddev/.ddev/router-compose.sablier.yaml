@@ -1,0 +1,47 @@
+# Sleep idle DDEV projects; runs beside ddev-router so it shares its lifecycle and network
+services:
+  sablier-ddev:
+    container_name: sablier-ddev
+    image: sablierapp/sablier:1.18.0
+    command:
+      - start
+      - --provider.name=docker
+      - --provider.auto-stop-on-startup=false
+      - --provider.auto-warm-externally-started=true
+      - --provider.verify-enabled-on-expiration=true
+      - --provider.reject-unlabeled-requests=true
+      - --sessions.default-duration=6h
+      - --storage.file=/data/sessions.json
+      - --strategy.blocking.default-timeout=2m
+      - --strategy.blocking.default-refresh-frequency=500ms
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - sablier-ddev:/data
+    networks:
+      - ddev_default
+    restart: always
+
+  # DDEV web containers idle in /pre-start.sh until `ddev start` execs /start.sh;
+  # a Sablier wake is a plain `docker start`, so finish the boot here.
+  # The delay leaves room for a real `ddev start` to do it first.
+  sablier-ddev-waker:
+    container_name: sablier-ddev-waker
+    image: docker:29-cli
+    entrypoint: ["sh", "-c"]
+    command:
+      - |
+        docker events --filter type=container --filter event=start \
+          --filter label=sablier.enable=true --filter label=com.docker.compose.service=web \
+          --format '{{.Actor.Attributes.name}}' |
+        while read -r c; do
+          ( sleep 15
+            docker exec "$$c" pgrep -x supervisord >/dev/null && exit 0
+            echo "booting $$c"
+            docker exec -d "$$c" bash -c '/start.sh > /var/tmp/logpipe 2>&1' ) &
+        done
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: always
+
+volumes:
+  sablier-ddev:
