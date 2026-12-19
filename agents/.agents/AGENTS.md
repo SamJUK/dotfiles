@@ -187,6 +187,13 @@ generated files such as a CHANGELOG.
   `.claude/docs/screenshots/`, look at them yourself, then give Sam the full paths. If you
   cannot capture one (production only, behind a login, no browser), say so and say what Sam
   needs to check.
+- **Present several UI changes as one review page.** When a piece of work has more than one UI
+  change, build a single HTML page in `.claude/docs/` (a PDF if Sam asks): one section per
+  change with a title, a line or two on what changed and why, and before and after screenshots
+  side by side at each viewport captured. Take the "before" from the base branch or production
+  before changing anything; if there is none (a new page), say so in that section rather than
+  leaving a gap. Look at the page yourself, then give Sam its full path instead of a list of
+  screenshot paths.
 - **Review before a PR.** For any non-trivial change, run `/review-loop` (plus `codex review`
   when the Codex CLI is installed) before raising the PR, without being asked.
 - **Don't state an unverified premise as fact when briefing a subagent.** Ask it
